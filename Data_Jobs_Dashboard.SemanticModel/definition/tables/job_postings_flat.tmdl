@@ -1,0 +1,200 @@
+table job_postings_flat
+	lineageTag: 0d9d5f91-cee8-4e2a-bcc9-c25cf92bcf5b
+
+	measure 'Salary star rating' =
+			
+			VAR __MAX_NUMBER_OF_STARS = 5
+			VAR __MIN_RATED_VALUE = 75000
+			VAR __MAX_RATED_VALUE = 150000
+			VAR __BASE_VALUE = MEDIAN('job_postings_flat'[salary_year_avg])
+			VAR __NORMALIZED_BASE_VALUE =
+				MIN(
+					MAX(
+						DIVIDE(
+							__BASE_VALUE - __MIN_RATED_VALUE,
+							__MAX_RATED_VALUE - __MIN_RATED_VALUE
+						),
+						0
+					),
+					1
+				)
+			VAR __STAR_RATING = ROUND(__NORMALIZED_BASE_VALUE * __MAX_NUMBER_OF_STARS, 0)
+			RETURN
+				IF(
+					NOT ISBLANK(__BASE_VALUE),
+					REPT(UNICHAR(9733), __STAR_RATING)
+						& REPT(UNICHAR(9734), __MAX_NUMBER_OF_STARS - __STAR_RATING)
+				)
+		lineageTag: 8b6a4e1e-a0ef-48cb-9c01-5e47454a803e
+
+		extendedProperty MeasureTemplate =
+				{
+				  "version": 0,
+				  "daxTemplateName": "StarRating"
+				}
+
+		changedProperty = FormatString
+
+		annotation PBI_FormatHint = {"isText":true}
+
+	column job_title_short
+		dataType: string
+		lineageTag: 91de0ffe-f4fb-4839-b050-0848d2361977
+		summarizeBy: none
+		sourceColumn: job_title_short
+
+		annotation SummarizationSetBy = Automatic
+
+	column job_title
+		dataType: string
+		lineageTag: ecd173ef-4e5d-450d-bdbd-b259454d384a
+		summarizeBy: none
+		sourceColumn: job_title
+
+		annotation SummarizationSetBy = Automatic
+
+	column job_location
+		dataType: string
+		lineageTag: 2c83f34d-de25-4935-838c-22bd45d3735e
+		summarizeBy: none
+		sourceColumn: job_location
+
+		annotation SummarizationSetBy = Automatic
+
+	column job_via
+		dataType: string
+		lineageTag: a72887eb-10e1-4ec2-a4c3-485f58869add
+		summarizeBy: none
+		sourceColumn: job_via
+
+		annotation SummarizationSetBy = Automatic
+
+	column job_schedule_type
+		dataType: string
+		lineageTag: ace85eab-ec97-4fe4-8e5d-429e5e3e7214
+		summarizeBy: none
+		sourceColumn: job_schedule_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column job_work_from_home
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 53bb5c7d-a5af-4ef3-83fb-f500f201a15d
+		summarizeBy: none
+		sourceColumn: job_work_from_home
+
+		annotation SummarizationSetBy = Automatic
+
+	column search_location
+		dataType: string
+		lineageTag: fc51c333-2ae5-4cd9-8fb6-76cad2f7c3ad
+		summarizeBy: none
+		sourceColumn: search_location
+
+		annotation SummarizationSetBy = Automatic
+
+	column job_posted_date
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: fb522762-0af8-42d7-b017-9c459dcca94f
+		summarizeBy: none
+		sourceColumn: job_posted_date
+
+		variation Variation
+			isDefault
+			relationship: 4d48efb4-5e9c-478f-8f8a-e150d83d3472
+			defaultHierarchy: LocalDateTable_fdd07251-ff75-4e24-bfcd-56a0e4cc1dbf.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column job_no_degree_mention
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 1efc7e3c-3bcb-408d-ae08-5d7c8a04bea9
+		summarizeBy: none
+		sourceColumn: job_no_degree_mention
+
+		annotation SummarizationSetBy = Automatic
+
+	column job_health_insurance
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: d698ec98-e91d-4b6a-9e08-644a4f72a4a6
+		summarizeBy: none
+		sourceColumn: job_health_insurance
+
+		annotation SummarizationSetBy = Automatic
+
+	column job_country
+		dataType: string
+		lineageTag: 167db523-9468-46de-9639-71b95336f2d3
+		summarizeBy: none
+		sourceColumn: job_country
+
+		annotation SummarizationSetBy = Automatic
+
+	column salary_rate
+		dataType: string
+		lineageTag: 220d875d-213b-459d-9b73-eea89cb2cfb6
+		summarizeBy: none
+		sourceColumn: salary_rate
+
+		annotation SummarizationSetBy = Automatic
+
+	column salary_year_avg
+		dataType: int64
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		lineageTag: aa888672-8ba2-4d8d-adc6-f0fefe9866aa
+		summarizeBy: sum
+		sourceColumn: salary_year_avg
+
+		annotation SummarizationSetBy = Automatic
+
+	column salary_hour_avg
+		dataType: double
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: 59d14365-27b4-4b56-831b-5b1d9d7e96b6
+		summarizeBy: sum
+		sourceColumn: salary_hour_avg
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	column company_name
+		dataType: string
+		lineageTag: 45d4f833-b4f7-4d02-9b7a-22f891100894
+		summarizeBy: none
+		sourceColumn: company_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column job_skills
+		dataType: string
+		lineageTag: 5be64277-1314-4574-83f9-2e26a4f33528
+		summarizeBy: none
+		sourceColumn: job_skills
+
+		annotation SummarizationSetBy = Automatic
+
+	column job_type_skills
+		dataType: string
+		lineageTag: d7e23d8c-b14e-4c14-a473-7bda1d075698
+		summarizeBy: none
+		sourceColumn: job_type_skills
+
+		annotation SummarizationSetBy = Automatic
+
+	partition job_postings_flat = m
+		mode: import
+		source =
+				let
+				  Source = Csv.Document(File.Contents("C:\Users\maZd\Downloads\job_postings_flat.csv"), [Delimiter = ",", Columns = 17, Encoding = 65001, QuoteStyle = QuoteStyle.None]),
+				  #"Promoted headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				  #"Changed column type" = Table.TransformColumnTypes(#"Promoted headers", {{"job_title_short", type text}, {"job_title", type text}, {"job_location", type text}, {"job_via", type text}, {"job_schedule_type", type text}, {"job_work_from_home", type logical}, {"search_location", type text}, {"job_posted_date", type datetime}, {"job_no_degree_mention", type logical}, {"job_health_insurance", type logical}, {"job_country", type text}, {"salary_rate", type text}, {"salary_year_avg", Int64.Type}, {"salary_hour_avg", type number}, {"company_name", type text}, {"job_skills", type text}, {"job_type_skills", type text}})
+				in
+				  #"Changed column type"
+
+	annotation PBI_ResultType = Table
+

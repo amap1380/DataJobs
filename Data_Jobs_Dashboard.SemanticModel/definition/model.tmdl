@@ -1,0 +1,21 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["job_postings_flat"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table job_postings_flat
+ref table DateTableTemplate_05ba1341-1303-40e7-9cee-c4b2ba369018
+ref table LocalDateTable_fdd07251-ff75-4e24-bfcd-56a0e4cc1dbf
+
+ref cultureInfo en-US
+
